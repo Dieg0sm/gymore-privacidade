@@ -20,11 +20,11 @@
 <body>
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="mute">Gymore · Última atualização: 29 de outubro de 2026</p>
+  <p class="mute">Gymore · Última atualização: 28 de novembro de 2026</p>
 
   <section class="card">
     <h2>Resumo</h2>
-    <p>O Gymore <b>não coleta, não envia e não compartilha</b> seus dados. Tudo o que você registra fica somente no seu aparelho. Não há conta, anúncios, rastreadores nem análises de uso.</p>
+    <p>Você pode usar o Gymore <b>sem criar conta</b>: nesse caso, nada do que você registra sai do seu aparelho. Se você escolher <b>entrar com sua conta Google</b>, o app guarda uma cópia dos seus treinos na nuvem para sincronizar entre aparelhos. Não vendemos nem compartilhamos seus dados, e o app não tem anúncios de terceiros nem rastreadores de publicidade.</p>
   </section>
 
   <section class="card">
@@ -34,8 +34,19 @@
   </section>
 
   <section class="card">
+    <h2>Conta opcional e sincronização na nuvem</h2>
+    <p>O login com Google é opcional. Ao entrar, usamos o <b>Firebase</b> (serviço do Google) para autenticar você e armazenar seus dados no <b>Cloud Firestore</b>, em servidores do Google Cloud. Os dados enviados são:</p>
+    <ul>
+      <li><b>Identificação da conta:</b> seu e-mail e um identificador único da conta, fornecidos pelo Google ao entrar.</li>
+      <li><b>Dados do app:</b> treinos, séries, cargas e repetições, rotinas, exercícios criados por você, peso corporal, medidas corporais e preferências (unidade de peso, tempo de descanso, meta semanal).</li>
+    </ul>
+    <p>Usamos esses dados apenas para fazer o app funcionar: manter sua conta e sincronizar seus treinos entre seus aparelhos. Os dados trafegam criptografados e ficam acessíveis somente à sua conta. Não são usados para publicidade, perfis de marketing ou vendidos a terceiros. O Google atua como nosso operador de infraestrutura e tem sua própria política de privacidade.</p>
+    <p>Enquanto você mantiver a conta, os dados ficam guardados para que você possa recuperá-los em outro aparelho. Se você nunca entrar com a conta, nada é enviado.</p>
+  </section>
+
+  <section class="card">
     <h2>Compartilhamento</h2>
-    <p>O app não envia dados para servidores. Se você tocar em <b>Exportar</b>, o app cria um arquivo JSON e abre o menu de compartilhamento do Android para você escolher o destino (por exemplo, seu e-mail ou nuvem). Esse envio só acontece por ação sua e é feito por você.</p>
+    <p>Fora a sincronização opcional descrita acima, o app não envia dados para servidores. Se você tocar em <b>Exportar</b>, o app cria um arquivo JSON e abre o menu de compartilhamento do Android para você escolher o destino (por exemplo, seu e-mail ou nuvem). Esse envio só acontece por ação sua e é feito por você.</p>
     <p>A opção <b>Importar</b> lê somente o arquivo que você escolher.</p>
   </section>
 
@@ -47,20 +58,27 @@
   <section class="card">
     <h2>Seus direitos e controle</h2>
     <ul>
-      <li>Para apagar tudo, use <b>Perfil → Ajustes → Apagar todos os dados</b>, ou desinstale o app.</li>
+      <li>Para apagar os dados deste aparelho, use <b>Perfil → Ajustes → Apagar todos os dados</b>, ou desinstale o app.</li>
       <li>Para levar seus dados com você, use <b>Exportar</b> e depois <b>Importar</b> em outro aparelho.</li>
+      <li>Para apagar sua conta e os dados da nuvem, veja a seção abaixo.</li>
     </ul>
-    <p>Como os dados não saem do seu aparelho, ao apagá-los ou desinstalar o app eles deixam de existir; não há cópia em servidor para recuperar.</p>
+    <p>Sem conta, os dados ficam só no seu aparelho: ao apagá-los ou desinstalar o app eles deixam de existir, e não há cópia em servidor para recuperar.</p>
+  </section>
+
+  <section class="card" id="excluir-conta">
+    <h2>Como excluir sua conta e seus dados</h2>
+    <p><b>Pelo app:</b> abra <b>Perfil → Conta e sincronização → Excluir conta</b> e confirme. Isso apaga sua conta e todos os dados que estão na nuvem. Os dados que já estão no aparelho continuam nele até você apagá-los.</p>
+    <p><b>Sem acesso ao app:</b> envie um e-mail para <a href="mailto:gymoreinc@gmail.com?subject=Excluir%20minha%20conta%20Gymore">gymoreinc@gmail.com</a> com o assunto “Excluir minha conta Gymore”, a partir do e-mail da conta Google usada no app. Apagamos a conta e os dados da nuvem em até 30 dias.</p>
   </section>
 
   <section class="card">
     <h2>Crianças</h2>
-    <p>O app não é direcionado a menores de 13 anos e não coleta informações pessoais de ninguém.</p>
+    <p>O app não é direcionado a menores de 13 anos. Se você tem menos de 18 anos, peça autorização de um responsável antes de criar uma conta.</p>
   </section>
 
   <section class="card">
     <h2>Conteúdo de terceiros</h2>
-    <p>As fotos dos exercícios vêm do projeto <i>free-exercise-db</i>, em domínio público. O app funciona sem internet e não carrega conteúdo externo.</p>
+    <p>As fotos dos exercícios vêm do projeto <i>free-exercise-db</i>, em domínio público. O app funciona sem internet; a conexão só é usada na sincronização opcional da conta.</p>
   </section>
 
   <section class="card">
@@ -80,7 +98,7 @@
 
   <section class="card">
     <h2>English summary</h2>
-    <p>Gymore does not collect, transmit or share any personal data. Everything you log stays on your device. There are no accounts, ads, trackers or analytics. The optional Export feature creates a file that you choose where to send via the Android share sheet. You can erase all data from Profile → Settings → Delete all data, or by uninstalling the app.</p>
+    <p>You can use Gymore without an account; then nothing leaves your device. If you choose to sign in with Google, a copy of your workout data (workouts, routines, body weight and measurements, preferences) plus your email and account ID is stored in Google Firebase (Cloud Firestore) so it can sync across your devices. We do not sell or share your data, and the app has no third-party ads or advertising trackers. To delete your account and cloud data, open Profile → Account &amp; sync → Delete account, or email gymoreinc@gmail.com from the account's email address. You can also erase on-device data from Profile → Settings → Delete all data, or by uninstalling the app.</p>
   </section>
 </main>
 </body>
