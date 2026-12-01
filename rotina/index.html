@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Rotina compartilhada – Gymore</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f2f4f9;--fg:#0d1322;--mute:#5c677e;--card:#fff;--line:#dde2ec;--accent:#2d5bff;--accent-fg:#fff;--soft:#e0e6fb}
+  @media (prefers-color-scheme:dark){:root{--bg:#0a0d15;--fg:#eaeef8;--mute:#9aa6bf;--card:#121828;--line:#232c42;--accent:#7b9bff;--accent-fg:#0a0d15;--soft:#1b2440}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:480px;margin:0 auto;padding:40px 16px 56px;text-align:center}
+  .logo{width:72px;height:72px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
+  .logo svg{width:34px;height:34px}
+  .brand{font-weight:700;letter-spacing:.02em;color:var(--mute);font-size:14px;text-transform:uppercase}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:18px 0;text-align:left}
+  .lbl{color:var(--mute);font-size:13px;margin:0}
+  h1{font-size:26px;line-height:1.2;margin:4px 0 8px;overflow-wrap:anywhere}
+  .meta{color:var(--mute);margin:0}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}
+  .pri{background:var(--accent);color:var(--accent-fg)}
+  .sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+  .hint{color:var(--mute);font-size:14px;margin:16px 4px 0}
+  .hint a{color:var(--accent)}
+  .err{color:#c0392b}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8v8M7.5 5v14M16.5 5v14M20 8v8M7.5 12h9"/></svg></div>
+  <div class="brand">Gymore</div>
+
+  <section class="card" id="ok" hidden>
+    <p class="lbl" id="t-lbl"></p>
+    <h1 id="name"></h1>
+    <p class="meta" id="meta"></p>
+    <a class="btn pri" id="open" href="#"></a>
+    <button class="btn sec" id="copy" type="button"></button>
+  </section>
+
+  <section class="card" id="bad" hidden>
+    <h1 class="err" id="t-bad"></h1>
+    <p class="meta" id="t-bad2"></p>
+  </section>
+
+  <p class="hint" id="h-and" hidden></p>
+  <p class="hint" id="h-oth" hidden></p>
+  <p class="hint"><a id="store" href="#"></a></p>
+  <p class="hint"><a href="../">Política de Privacidade</a></p>
+</main>
+<script>
+(function(){
+  var PKG='br.com.gymore.app';
+  var PLAY='https://play.google.com/store/apps/details?id='+PKG;
+  var L={
+    pt:{lbl:'Rotina compartilhada com você',open:'Abrir no Gymore',copy:'Copiar link',copied:'Link copiado!',ex:'{n} exercício|{n} exercícios',sets:'{n} série|{n} séries',bad:'Link inválido',bad2:'Este link está incompleto ou foi alterado. Peça para a pessoa compartilhar a rotina de novo.',and:'Se o botão não abrir o app, copie o link e use “Importar” na aba Treino do Gymore.',oth:'Para usar esta rotina, abra este link em um celular Android com o Gymore instalado, ou copie o link e use “Importar” na aba Treino.',store:'Ainda não tem o Gymore? Baixar na Google Play'},
+    en:{lbl:'Routine shared with you',open:'Open in Gymore',copy:'Copy link',copied:'Link copied!',ex:'{n} exercise|{n} exercises',sets:'{n} set|{n} sets',bad:'Invalid link',bad2:'This link is incomplete or was changed. Ask the person to share the routine again.',and:'If the button doesn’t open the app, copy the link and use “Import” on the Workout tab in Gymore.',oth:'To use this routine, open this link on an Android phone with Gymore installed, or copy the link and use “Import” on the Workout tab.',store:'Don’t have Gymore yet? Get it on Google Play'},
+    es:{lbl:'Rutina compartida contigo',open:'Abrir en Gymore',copy:'Copiar enlace',copied:'¡Enlace copiado!',ex:'{n} ejercicio|{n} ejercicios',sets:'{n} serie|{n} series',bad:'Enlace no válido',bad2:'Este enlace está incompleto o fue modificado. Pide a la persona que comparta la rutina de nuevo.',and:'Si el botón no abre la app, copia el enlace y usa “Importar” en la pestaña Entrenamiento de Gymore.',oth:'Para usar esta rutina, abre este enlace en un móvil Android con Gymore instalado, o copia el enlace y usa “Importar” en la pestaña Entrenamiento.',store:'¿Aún no tienes Gymore? Descárgalo en Google Play'},
+    fr:{lbl:'Routine partagée avec vous',open:'Ouvrir dans Gymore',copy:'Copier le lien',copied:'Lien copié !',ex:'{n} exercice|{n} exercices',sets:'{n} série|{n} séries',bad:'Lien invalide',bad2:'Ce lien est incomplet ou a été modifié. Demandez à la personne de partager à nouveau la routine.',and:'Si le bouton n’ouvre pas l’appli, copiez le lien et utilisez « Importer » dans l’onglet Séance de Gymore.',oth:'Pour utiliser cette routine, ouvrez ce lien sur un téléphone Android avec Gymore installé, ou copiez le lien et utilisez « Importer » dans l’onglet Séance.',store:'Pas encore Gymore ? Télécharger sur Google Play'},
+    de:{lbl:'Mit dir geteilte Routine',open:'In Gymore öffnen',copy:'Link kopieren',copied:'Link kopiert!',ex:'{n} Übung|{n} Übungen',sets:'{n} Satz|{n} Sätze',bad:'Ungültiger Link',bad2:'Dieser Link ist unvollständig oder wurde verändert. Bitte die Person, die Routine erneut zu teilen.',and:'Falls die Schaltfläche die App nicht öffnet, kopiere den Link und nutze „Importieren“ im Tab Training in Gymore.',oth:'Um diese Routine zu nutzen, öffne den Link auf einem Android-Handy mit Gymore oder kopiere ihn und nutze „Importieren“ im Tab Training.',store:'Noch kein Gymore? Bei Google Play laden'},
+    it:{lbl:'Routine condivisa con te',open:'Apri in Gymore',copy:'Copia link',copied:'Link copiato!',ex:'{n} esercizio|{n} esercizi',sets:'{n} serie|{n} serie',bad:'Link non valido',bad2:'Questo link è incompleto o è stato modificato. Chiedi alla persona di condividere di nuovo la routine.',and:'Se il pulsante non apre l’app, copia il link e usa “Importa” nella scheda Allenamento di Gymore.',oth:'Per usare questa routine, apri il link su un telefono Android con Gymore installato, oppure copia il link e usa “Importa” nella scheda Allenamento.',store:'Non hai ancora Gymore? Scaricalo su Google Play'}
+  };
+  var lg=((navigator.language||'pt').slice(0,2)).toLowerCase();if(!L[lg])lg='pt';var T=L[lg];
+  document.documentElement.lang=lg;
+  function $(i){return document.getElementById(i);}
+  function pl(s,n){var p=s.split('|'),one=lg==='fr'?n<2:n===1;return (one?p[0]:(p[1]||p[0])).replace('{n}',n);}
+  function b64d(p){p=p.replace(/-/g,'+').replace(/_/g,'/');while(p.length%4)p+='=';var x=atob(p),b=new Uint8Array(x.length);for(var i=0;i<x.length;i++)b[i]=x.charCodeAt(i);return new TextDecoder().decode(b);}
+  $('store').textContent=T.store;$('store').href=PLAY;
+  var code=(location.hash||'').replace(/^#/,'').replace(/[^A-Za-z0-9_-]/g,'');
+  var d=null;
+  try{d=JSON.parse(b64d(code));}catch(e){}
+  if(!d||d.v!==1||!Array.isArray(d.e)||!d.e.length){
+    $('bad').hidden=false;$('t-bad').textContent=T.bad;$('t-bad2').textContent=T.bad2;return;
+  }
+  var sets=0;d.e.forEach(function(x){if(x&&Array.isArray(x[1]))sets+=x[1].length;});
+  $('ok').hidden=false;
+  $('t-lbl').textContent=T.lbl;
+  $('name').textContent=String(d.n||'').slice(0,60)||'Gymore';
+  $('meta').textContent=pl(T.ex,d.e.length)+' · '+pl(T.sets,sets);
+  $('open').textContent=T.open;$('copy').textContent=T.copy;
+  var android=/Android/i.test(navigator.userAgent);
+  var intent='intent://r/'+code+'#Intent;scheme=gymore;package='+PKG+';S.browser_fallback_url='+encodeURIComponent(PLAY)+';end';
+  $('open').href=android?intent:'gymore://r/'+code;
+  if(!android)$('open').hidden=true;
+  $(android?'h-and':'h-oth').textContent=android?T.and:T.oth;$(android?'h-and':'h-oth').hidden=false;
+  $('copy').addEventListener('click',function(){
+    var link=location.href,done=function(){$('copy').textContent=T.copied;setTimeout(function(){$('copy').textContent=T.copy;},2000);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done,fb);}else fb();
+    function fb(){var t=document.createElement('textarea');t.value=link;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}t.remove();}
+  });
+})();
+</script>
+</body>
+</html>
