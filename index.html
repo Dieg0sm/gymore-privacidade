@@ -20,7 +20,7 @@
 <body>
 <main>
   <h1>Política de Privacidade</h1>
-  <p class="mute">Gymore · Última atualização: 30 de novembro de 2026</p>
+  <p class="mute">Gymore · Última atualização: 13 de dezembro de 2026</p>
 
   <section class="card">
     <h2>Resumo</h2>
@@ -44,16 +44,23 @@
     <p>Enquanto você mantiver a conta, os dados ficam guardados para que você possa recuperá-los em outro aparelho. Se você nunca entrar com a conta, nada é enviado.</p>
   </section>
 
+  <section class="card" id="assinatura">
+    <h2>Assinatura Premium e pagamentos</h2>
+    <p>O Gymore tem um plano gratuito e o plano <b>Premium</b>, vendido como assinatura pelo <b>Google Play</b>. O pagamento é processado inteiramente pelo Google Play: o Gymore <b>não vê nem guarda</b> número de cartão, dados bancários ou endereço de cobrança.</p>
+    <p>Para saber se a sua assinatura está ativa, o app usa o <b>RevenueCat</b>, um serviço que valida compras do Google Play. O RevenueCat recebe: um identificador de usuário (o identificador da sua conta, se você tiver entrado com o Google, ou um identificador anônimo gerado por ele, se não tiver), informações da compra (produto assinado, datas, valor e status da assinatura) e dados técnicos básicos de conexão, como o endereço IP. Não enviamos a ele seus treinos, medidas ou e-mail. Esses dados são usados apenas para liberar o Premium, restaurar sua assinatura em outro aparelho e dar suporte, e não para publicidade. O RevenueCat tem sua própria política de privacidade.</p>
+    <p>Você pode cancelar quando quiser no Google Play, em <b>Pagamentos e assinaturas</b> (ou em Perfil &rarr; Premium &rarr; Gerenciar assinatura). Ao cancelar, o Premium segue ativo até o fim do período já pago e depois você volta ao plano gratuito; seus treinos e dados continuam com você.</p>
+  </section>
+
   <section class="card">
     <h2>Compartilhamento</h2>
-    <p>Fora a sincronização opcional descrita acima, o app não envia dados para servidores. Se você tocar em <b>Exportar</b>, o app cria um arquivo JSON e abre o menu de compartilhamento do Android para você escolher o destino (por exemplo, seu e-mail ou nuvem). Esse envio só acontece por ação sua e é feito por você.</p>
+    <p>Fora a sincronização opcional e a verificação da assinatura Premium descritas acima, o app não envia dados para servidores. Se você tocar em <b>Exportar</b>, o app cria um arquivo JSON e abre o menu de compartilhamento do Android para você escolher o destino (por exemplo, seu e-mail ou nuvem). Esse envio só acontece por ação sua e é feito por você.</p>
     <p>A opção <b>Importar</b> lê somente o arquivo que você escolher.</p>
     <p><b>Compartilhar rotina:</b> ao tocar em <b>Compartilhar rotina</b> ou <b>Copiar link</b>, o app monta um link que contém a própria rotina (nome, exercícios, séries e cargas, e os exercícios criados por você que ela usa) e abre o menu de compartilhamento do Android para você escolher a pessoa e o aplicativo. O conteúdo da rotina fica na parte do link depois do símbolo #, que não é enviada aos nossos servidores, e a página do link (hospedada no GitHub Pages) apenas exibe o nome da rotina e o botão para abrir o app, sem cookies nem ferramentas de análise. Seu nome, e-mail e demais dados do perfil <b>não</b> são incluídos. Quem recebe o link decide se quer adicionar a rotina ao próprio app.</p>
   </section>
 
   <section class="card">
     <h2>Permissões</h2>
-    <p>O app não solicita permissões sensíveis (localização, câmera, microfone, contatos, fotos ou arquivos). Ele pode manter a tela acesa durante um treino em andamento.</p>
+    <p>O app não solicita permissões sensíveis (localização, câmera, microfone, contatos, fotos ou arquivos). Ele pode manter a tela acesa durante um treino em andamento. Para vender a assinatura, o app usa a permissão de cobrança do Google Play (<code>com.android.vending.BILLING</code>), que não dá acesso a nenhum dado pessoal do aparelho.</p>
   </section>
 
   <section class="card">
@@ -99,7 +106,7 @@
 
   <section class="card">
     <h2>English summary</h2>
-    <p>You can use Gymore without an account; then nothing leaves your device. If you choose to sign in with Google, a copy of your workout data (workouts, routines, body weight and measurements, preferences) plus your email and account ID is stored in Google Firebase (Cloud Firestore) so it can sync across your devices. We do not sell or share your data, and the app has no third-party ads or advertising trackers. To delete your account and cloud data, open Profile → Account &amp; sync → Delete account, or email gymoreinc@gmail.com from the account's email address. You can also erase on-device data from Profile → Settings → Delete all data, or by uninstalling the app.</p>
+    <p>You can use Gymore without an account; then nothing leaves your device. If you choose to sign in with Google, a copy of your workout data (workouts, routines, body weight and measurements, preferences) plus your email and account ID is stored in Google Firebase (Cloud Firestore) so it can sync across your devices. We do not sell or share your data, and the app has no third-party ads or advertising trackers. To delete your account and cloud data, open Profile → Account &amp; sync → Delete account, or email gymoreinc@gmail.com from the account's email address. Premium is sold as a Google Play subscription: Google Play processes the payment (we never see your card details) and RevenueCat validates the purchase using a user ID (your account ID, or an anonymous ID if you are not signed in), purchase details and basic connection data such as IP address; it never receives your workouts, measurements or email. You can cancel anytime in Google Play under Payments &amp; subscriptions. You can also erase on-device data from Profile → Settings → Delete all data, or by uninstalling the app.</p>
   </section>
 </main>
 </body>
